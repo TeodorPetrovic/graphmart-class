@@ -24,9 +24,10 @@ UNWIND mine AS known
 MATCH (known)<-[:PURCHASED]-(peer:User)
 WHERE peer <> me
 WITH mine, peer, count(DISTINCT known) AS shared
-// Jaccard-style similarity: overlap divided by everything either of us bought.
+// Jaccard-style similarity over distinct products; repeat orders create parallel PURCHASED edges.
 WITH mine, peer,
-     toFloat(shared) / (size(mine) + COUNT { (peer)-[:PURCHASED]->() } - shared) AS similarity
+     toFloat(shared) /
+       (size(mine) + COUNT { MATCH (peer)-[:PURCHASED]->(product:Product) RETURN DISTINCT product } - shared) AS similarity
 ORDER BY similarity DESC, peer.id
 LIMIT 25
 // What do my nearest peers own that I do not?
@@ -110,6 +111,7 @@ export async function recommend(
             product,
             score: Math.round(row.score * 100) / 100,
             reasons: [recommendationReason(strategy, row.names, row.evidenceTotal)],
+            ...(strategy === 'social' ? { peopleCount: row.evidenceTotal } : {}),
           },
         ]
       : []

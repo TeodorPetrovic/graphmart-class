@@ -1,0 +1,55 @@
+# The three GraphMart databases for a classroom machine. See DEPLOY.md.
+name: graphmart-class
+
+services:
+  mongo:
+    image: mongo:7
+    # One-member replica set, so transactions and change streams work.
+    command: ['mongod', '--replSet', 'rs0', '--bind_ip_all']
+    ports: ['127.0.0.1:${MONGO_PORT:-27117}:27017']
+    volumes: ['mongo-data:/data/db', './database:/dump:ro']
+    healthcheck:
+      # Starts the replica set on the first run and waits until it accepts writes.
+      test:
+        - CMD
+        - mongosh
+        - --quiet
+        - --eval
+        - "try { rs.status() } catch (e) { rs.initiate({ _id: 'rs0', members: [{ _id: 0, host: '127.0.0.1:27017' }] }) }; if (!db.hello().isWritablePrimary) quit(1)"
+      interval: 5s
+      timeout: 15s
+      retries: 40
+
+  neo4j:
+    image: neo4j:5-community
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:-graphmart123}
+    ports:
+      - '127.0.0.1:${NEO4J_PORT:-7787}:7687'
+      - '127.0.0.1:${NEO4J_HTTP_PORT:-7574}:7474'
+    volumes: ['neo4j-data:/data', './database:/dump:ro']
+    healthcheck:
+      test: ['CMD', 'cypher-shell', '-u', 'neo4j', '-p', '${NEO4J_PASSWORD:-graphmart123}', 'RETURN 1']
+      interval: 5s
+      timeout: 15s
+      retries: 40
+
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: graphmart-root
+      MYSQL_DATABASE: graphmart
+      MYSQL_USER: graphmart
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-graphmart123}
+    ports: ['127.0.0.1:${MYSQL_PORT:-3317}:3306']
+    volumes: ['mysql-data:/var/lib/mysql', './database:/dump:ro']
+    healthcheck:
+      test: ['CMD', 'mysqladmin', 'ping', '-h', '127.0.0.1', '--silent']
+      interval: 5s
+      timeout: 15s
+      retries: 40
+
+volumes:
+  mongo-data:
+  neo4j-data:
+  mysql-data:

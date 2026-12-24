@@ -4,8 +4,12 @@ import { DEMO } from '#shared/utils/demo'
 export function useActiveUser() {
   const cookie = useCookie<number>('graphmart-user', { default: () => DEMO.userId })
   const userId = useState<number>('active-user', () => cookie.value)
-  watch(userId, (value) => {
-    cookie.value = value
-  })
+  watch(
+    userId,
+    (value) => {
+      cookie.value = value
+    },
+    { flush: 'sync' },
+  )
   return userId
 }

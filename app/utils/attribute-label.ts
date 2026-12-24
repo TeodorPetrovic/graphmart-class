@@ -20,5 +20,5 @@ export function attributeValue(value: string | number | boolean): string {
   const text = String(value)
   if (text === 'true') return 'Yes'
   if (text === 'false') return 'No'
-  return text
+  return text.charAt(0).toUpperCase() + text.slice(1)
 }

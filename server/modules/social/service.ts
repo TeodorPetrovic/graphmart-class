@@ -65,11 +65,11 @@ export async function suggestions(userId: number, limit: number, tracer?: Tracer
 // Two FOLLOWS hops give the candidates; EXISTS removes the ones I already follow.
 MATCH (me:User {id:$userId})-[:FOLLOWS]->(mutual:User)-[:FOLLOWS]->(candidate:User)
 WHERE candidate <> me AND NOT EXISTS { (me)-[:FOLLOWS]->(candidate) }
-WITH me, candidate, collect(mutual.name) AS names
+WITH me, candidate, collect(mutual {.id, .name}) AS mutuals
 // Shortlist by mutual connections before computing the more expensive signal.
-ORDER BY size(names) DESC, candidate.id
+ORDER BY size(mutuals) DESC, candidate.id
 LIMIT 100
-WITH me, candidate, names, COLLECT { MATCH (me)-[:PURCHASED]->(product:Product) RETURN DISTINCT product } AS mine
+WITH me, candidate, mutuals, COLLECT { MATCH (me)-[:PURCHASED]->(product:Product) RETURN DISTINCT product } AS mine
 // A scoped subquery counts the products we both bought, expanding from the candidate.
 CALL (candidate, mine) {
   MATCH (candidate)-[:PURCHASED]->(product:Product)
@@ -77,8 +77,8 @@ CALL (candidate, mine) {
   RETURN count(DISTINCT product) AS shared
 }
 RETURN candidate.id AS id, candidate.name AS name, candidate.city AS city,
-       size(names) AS mutualCount, 2 AS distance, names[0..5] AS mutualNames,
-       size(names) * 3 + shared AS score
+       size(mutuals) AS mutualCount, 2 AS distance, mutuals[0..5] AS mutuals,
+       size(mutuals) * 3 + shared AS score
 ORDER BY score DESC, id
 LIMIT $limit
 `
@@ -88,7 +88,7 @@ LIMIT $limit
     city: string
     mutualCount: number
     distance: number
-    mutualNames: string[]
+    mutuals: { id: number; name: string }[]
     score: number
   }>(
     cypher,
@@ -100,7 +100,8 @@ LIMIT $limit
       user: { id: row.id, name: row.name, city: row.city },
       mutualCount: row.mutualCount,
       distance: row.distance,
-      mutualNames: row.mutualNames,
+      mutualNames: row.mutuals.map((mutual) => mutual.name),
+      mutuals: row.mutuals,
       score: row.score,
     })),
     trace: tracer?.entries ?? [],

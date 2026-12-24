@@ -51,10 +51,15 @@ const relationships: [source: string, type: string, target: string][] = [
   ['Warehouse', 'STOCKS', 'Product'],
   ['Warehouse', 'ROUTE_TO', 'Warehouse'],
 ]
-const graph: Graph = {
-  nodes: nodes.map(([kind, x, y]): GraphNode => ({ id: kind, kind, label: kind, props: { x, y } })),
+const narrow = useNarrowScreen()
+/** A phone gets the same picture turned on its side, so it does not have to shrink to fit. */
+const graph = computed<Graph>(() => ({
+  nodes: nodes.map(([kind, x, y]): GraphNode => {
+    const props = narrow.value ? { x: y * 0.9, y: x * 0.75 } : { x, y }
+    return { id: kind, kind, label: kind, props }
+  }),
   edges: relationships.map(([source, type, target]) => ({ id: `${source}-${type}`, source, target, type })),
-}
+}))
 
 const ownership = [
   { fact: 'Users, products, categories, orders, reviews, views, warehouses', owner: 'MongoDB', copy: 'Neo4j' },
@@ -68,20 +73,20 @@ const ownershipColumns = [
 </script>
 
 <template>
-  <div class="space-y-8">
-    <PageSection title="MongoDB: one document per product and per order">
+  <div class="space-y-6">
+    <AdminCard title="MongoDB: one document per product and per order">
       <div class="grid gap-4 xl:grid-cols-2">
-        <div v-for="document in documents" :key="document.title" class="space-y-1">
-          <h3 class="font-mono text-sm">{{ document.title }}</h3>
+        <div v-for="document in documents" :key="document.title" class="min-w-0 space-y-1">
+          <h3 class="font-mono text-sm font-semibold">{{ document.title }}</h3>
           <CodeBlock :code="document.code" />
         </div>
       </div>
-    </PageSection>
-    <PageSection title="Neo4j: join tables become named relationships">
-      <GraphView :graph="graph" height="520px" />
-    </PageSection>
-    <PageSection title="Where each fact is written">
+    </AdminCard>
+    <AdminCard title="Neo4j: join tables become named relationships">
+      <GraphView :graph="graph" :height="narrow ? '640px' : '520px'" />
+    </AdminCard>
+    <AdminCard title="Where each fact is written">
       <DataTable :rows="ownership" :columns="ownershipColumns" />
-    </PageSection>
+    </AdminCard>
   </div>
 </template>

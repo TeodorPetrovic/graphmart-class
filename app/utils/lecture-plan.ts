@@ -20,7 +20,7 @@ export interface LecturePlan {
 }
 
 const open = (to: string, label = 'Open'): LectureLink => ({ label, to })
-const compare = (id: string, label = 'Compare'): LectureLink => ({ label, to: `/lab/${id}` })
+const compare = (id: string, label = 'Compare'): LectureLink => ({ label, to: `/admin/lab/${id}` })
 
 /**
  * The in-app agenda. The full script is in docs/LECTURE-1.md and docs/LECTURE-2.md.
@@ -38,7 +38,7 @@ export const LECTURE_PLAN: LecturePlan[] = [
         minutes: 5,
         say: 'This is one application. It used to be eighteen tables.',
         show: 'For you, then Data model.',
-        links: [open('/', 'For you'), open('/model', 'Data model')],
+        links: [open('/', 'For you'), open('/admin/model', 'Data model')],
       },
       {
         id: 'browse',
@@ -46,7 +46,7 @@ export const LECTURE_PLAN: LecturePlan[] = [
         minutes: 8,
         say: 'A laptop and a coffee maker have different details. Nobody changed a table to allow that.',
         show: 'Choose Laptops, use the attribute checkboxes and category select, then change category.',
-        links: [open('/shop?categoryId=3', 'Laptops'), open('/shop', 'All products')],
+        links: [open('/catalog?categoryId=3', 'Laptops'), open('/catalog', 'All products')],
       },
       {
         id: 'product',
@@ -54,7 +54,7 @@ export const LECTURE_PLAN: LecturePlan[] = [
         minutes: 7,
         say: 'Everything the page needs is stored the way the page reads it.',
         show: 'Specifications, reviews, and the "How this works" panel.',
-        links: [open('/shop/1')],
+        links: [open('/products/1')],
       },
       {
         id: 'compare',
@@ -70,7 +70,7 @@ export const LECTURE_PLAN: LecturePlan[] = [
         minutes: 10,
         say: 'The order updates stock and saves an event that is copied to Neo4j.',
         show: 'Shop as user 7, add a product, check the order, place it, then view Orders and Sync.',
-        links: [open('/shop', 'Products'), open('/cart', 'Cart'), open('/orders', 'Orders'), open('/sync', 'Sync')],
+        links: [open('/catalog', 'Products'), open('/cart', 'Cart'), open('/orders', 'Orders'), open('/admin/sync', 'Sync')],
       },
       {
         id: 'insights',
@@ -78,7 +78,7 @@ export const LECTURE_PLAN: LecturePlan[] = [
         minutes: 4,
         say: 'Reports come straight from the orders. Large reports are where MySQL is stronger.',
         show: 'Sales, then the monthly revenue scenario in Comparisons.',
-        links: [open('/analytics', 'Sales'), compare('monthly-revenue', 'Comparisons')],
+        links: [open('/admin/analytics', 'Sales'), compare('monthly-revenue', 'Comparisons')],
       },
       {
         id: 'close-1',
@@ -86,7 +86,7 @@ export const LECTURE_PLAN: LecturePlan[] = [
         minutes: 3,
         say: 'The next class looks at questions about connections between people.',
         show: 'Open the Lecture plan for class 2.',
-        links: [open('/present', 'Lecture plan')],
+        links: [open('/admin/present', 'Lecture plan')],
       },
     ],
   },
@@ -109,7 +109,7 @@ export const LECTURE_PLAN: LecturePlan[] = [
         minutes: 6,
         say: 'The page shows buyers and the people connecting them to the shopper.',
         show: 'Product page: buyers in your network, then products bought by the same customers.',
-        links: [open('/shop/1')],
+        links: [open('/products/1')],
       },
       {
         id: 'people',
@@ -129,7 +129,7 @@ export const LECTURE_PLAN: LecturePlan[] = [
           compare('friends-network', 'Network'),
           compare('shortest-path', 'Shortest path'),
           compare('people-you-may-know', 'Where SQL wins'),
-          open('/model', 'Data model'),
+          open('/admin/model', 'Data model'),
         ],
       },
       {
@@ -138,7 +138,7 @@ export const LECTURE_PLAN: LecturePlan[] = [
         minutes: 9,
         say: 'A fraudster can change a name. Sharing a card or a device still connects the accounts.',
         show: 'As user 9, check out with the suspicious card, place the order, then open the case.',
-        links: [open('/shop/3', 'Product 3'), open('/cart', 'Cart'), open('/fraud', 'Fraud review')],
+        links: [open('/products/3', 'Product 3'), open('/cart', 'Cart'), open('/admin/fraud', 'Fraud review')],
       },
       {
         id: 'delivery',
@@ -146,7 +146,7 @@ export const LECTURE_PLAN: LecturePlan[] = [
         minutes: 4,
         say: 'The route with the fewest stops can differ from the fastest route.',
         show: 'Switch between fastest, shortest and fewest stops.',
-        links: [open('/logistics')],
+        links: [open('/admin/logistics')],
       },
       {
         id: 'close-2',
@@ -154,7 +154,7 @@ export const LECTURE_PLAN: LecturePlan[] = [
         minutes: 3,
         say: 'MongoDB owns what things are. Neo4j owns how they connect. Choose per question.',
         show: 'Sync: compare counts in MongoDB and Neo4j.',
-        links: [open('/sync', 'Sync')],
+        links: [open('/admin/sync', 'Sync')],
       },
     ],
   },

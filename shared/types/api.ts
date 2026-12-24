@@ -81,7 +81,7 @@ export interface OrderView {
   status: OrderStatus
   createdAt: string
   totalCents: number
-  items: { productId: number; name: string; unitPriceCents: number; quantity: number }[]
+  items: { productId: number; categoryId: number; name: string; unitPriceCents: number; quantity: number }[]
 }
 export type UserOrdersResponse = Traced<{ orders: OrderView[] }>
 
@@ -139,6 +139,8 @@ export interface RecommendedProduct {
   product: ProductSummary
   score: number
   reasons: string[]
+  /** Social recommendations only: how many different people in the network bought it. */
+  peopleCount?: number
 }
 export type ProductDetailResponse = Traced<{
   product: ProductSummary & {
@@ -220,6 +222,8 @@ export type SuggestionsResponse = Traced<{
     mutualCount: number
     distance: number
     mutualNames: string[]
+    /** The same people as `mutualNames`, with ids for their pictures. */
+    mutuals: { id: number; name: string }[]
     score: number
   }[]
 }>

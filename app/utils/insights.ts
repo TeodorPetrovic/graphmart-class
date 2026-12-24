@@ -96,7 +96,7 @@ export const INSIGHTS = {
     engine: 'neo4j',
     summary: 'Counts the people you referred at each level and what they bought.',
     before: 'A recursive query that records its path so that a loop cannot run forever.',
-    now: 'The query follows referrals to any depth. A path never uses the same relationship twice.',
+    now: 'The query follows referrals up to five levels. A path never uses the same relationship twice.',
     scenarioId: 'referral-chain',
   },
   analytics: {

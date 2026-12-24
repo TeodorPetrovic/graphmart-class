@@ -72,12 +72,23 @@ const report: BenchmarkReport = {
   results,
   scaling,
 }
+
+/** The app bundles a small copy of the timings for a clean checkout, where `.data` is missing. */
+function packedReport(source: BenchmarkReport): BenchmarkReport {
+  const withoutRows = (run: RunScenarioResponse): RunScenarioResponse => ({
+    ...run,
+    results: run.results.map((result) => ({ ...result, rows: [] })),
+  })
+  return { ...source, results: source.results.map(withoutRows), scaling: source.scaling?.map(withoutRows) }
+}
+
 await mkdir('docs', { recursive: true })
+await writeFile('app/components/lab/saved-benchmark.json', `${JSON.stringify(packedReport(report), null, 2)}\n`)
 await writeFile('.data/benchmark-report.json', `${JSON.stringify(report, null, 2)}\n`)
 await writeFile('docs/BENCHMARKS.md', renderReport(report, notes))
 await Promise.all([closeMysql(), closeMongo(), closeNeo4j()])
 
-console.log('\nWrote .data/benchmark-report.json and docs/BENCHMARKS.md')
+console.log('\nWrote app/components/lab/saved-benchmark.json, .data/benchmark-report.json and docs/BENCHMARKS.md')
 if (problems.length) {
   console.error(`\n${problems.length} problem(s):\n- ${problems.join('\n- ')}`)
   process.exit(1)

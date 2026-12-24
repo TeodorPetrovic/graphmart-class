@@ -40,6 +40,9 @@ const familyByCategory: Record<number, string> = {
   51: 'technology',
 }
 
+/** Category names that do not lose just a final "s" in the singular. */
+const singularNames: Record<string, string> = { Lenses: 'Lens', Watches: 'Watch', Mice: 'Mouse' }
+
 export function generateCatalog(count: number, random: RandomSource): CatalogData {
   const categories = buildCategories()
   const leaves = categories.filter((category) => !categories.some((child) => child.parentId === category._id))
@@ -55,7 +58,7 @@ export function generateCatalog(count: number, random: RandomSource): CatalogDat
             leaves.filter((row) => row._id !== DEMO.laptopCategoryId),
           )
     const brand = id === 1 ? 'Aster' : pick(random, brands)
-    const family = category.name.replace(/s$/, '')
+    const family = singularNames[category.name] ?? category.name.replace(/s$/, '')
     const attributes = attributesFor(category._id, random)
     const productFamily = familyByCategory[category._id] ?? 'technology'
     const name =

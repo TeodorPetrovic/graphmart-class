@@ -8,27 +8,22 @@ comparison. Built with Nuxt 4, Nuxt UI and Bun.
 
 ## Set up on Windows
 
-You need [Bun](https://bun.sh), MongoDB 8, Neo4j (Neo4j Desktop is fine) and MySQL 8. MySQL is only
-used by the comparisons.
-
-1. In Neo4j Desktop, create a new instance for this project and start it. Loading the data replaces
-   everything in that database.
-2. In MySQL Workbench, open and run `database/mysql/create-database.sql` as root.
-3. In a terminal:
+[DEPLOY.md](DEPLOY.md) has the classroom steps: import the dumps in [database/](database/) into your
+installed MongoDB, Neo4j and MySQL, or run all three in Docker. No database plugins are needed.
 
 ```powershell
 git clone https://github.com/TeodorPetrovic/graphmart.git
 cd graphmart
-bun install
-copy .env.example .env      # then set your MongoDB address and Neo4j password in .env
+bun install --frozen-lockfile
+copy .env.example .env      # then set your database addresses and passwords in .env
+# import the three dumps (DEPLOY.md, step 2)
 bun run db:check            # says which database it cannot reach, and why
-bun run db:import           # loads the files in database/, up to 2 minutes
 bun run build
 bun run start               # http://localhost:3000
 ```
 
-If your MongoDB asks for a login, put it in `.env`:
-`MONGO_URI=mongodb://USER:PASSWORD@127.0.0.1:27017/?authSource=admin&directConnection=true`
+Instead of importing by hand, `bun run db:import` loads the MySQL and Neo4j files and generates the
+MongoDB data again.
 
 `db:import` and `seed` stop without changing anything when a database already holds data. Add
 `--replace` to delete it and load again. Add `--only neo4j` (or `mongo`, `mysql`) for one database.
@@ -94,6 +89,8 @@ bun run db:import
 | Delivery     | fastest, shortest and fewest-stop routes        | weighted paths                    |
 | Sales        | revenue and customers                           | aggregation pipelines             |
 | Comparisons  | 17 questions answered by each database          | query plans, result checks        |
+
+[Test scenarios](docs/TEST-SCENARIOS.md) lists actions to try and where to see what they change.
 
 **How this works** beside a feature shows the old approach, the new one and the queries that ran.
 For the classes, see [class 1](docs/LECTURE-1.md), [class 2](docs/LECTURE-2.md),

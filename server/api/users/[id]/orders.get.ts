@@ -20,6 +20,7 @@ export default defineEventHandler(async (event) => {
     totalCents: order.totalCents,
     items: order.items.map((item) => ({
       productId: item.productId,
+      categoryId: item.categoryId,
       name: item.name,
       unitPriceCents: item.unitPriceCents,
       quantity: item.quantity,

@@ -13,6 +13,8 @@ const props = withDefaults(
     edgeLabels?: boolean
     kindLabels?: Record<string, string>
     edgeLabelMap?: Record<string, string>
+    /** Draws each person with their picture instead of a dot. */
+    avatars?: boolean
   }>(),
   {
     height: '520px',
@@ -62,14 +64,23 @@ const container = ref<HTMLDivElement>()
 let instance: Core | null = null
 const colorMode = useColorMode()
 
-const kinds = computed(() => [...new Set(props.graph.nodes.map((node) => node.kind))])
+// A picture needs no colour key.
+const kinds = computed(() =>
+  [...new Set(props.graph.nodes.map((node) => node.kind))].filter((kind) => !(props.avatars && kind === 'User')),
+)
 const displayKind = (kind: string) => props.kindLabels?.[kind] ?? KIND_LABELS[kind] ?? kind
 
 function elements(graph: Graph): ElementDefinition[] {
   const ids = new Set(graph.nodes.map((node) => node.id))
   return [
     ...graph.nodes.map((node) => ({
-      data: { id: node.id, label: node.label, color: COLORS[node.kind] ?? '#64748b' },
+      data: {
+        id: node.id,
+        label: node.label,
+        color: COLORS[node.kind] ?? '#64748b',
+        // Node ids read "<Kind>:<key>", and for people the key is the user id.
+        ...(props.avatars && node.kind === 'User' ? { image: avatarSrc(Number(node.id.split(':')[1])) } : {}),
+      },
       // Only maps carry coordinates; other graphs are arranged by the force layout.
       ...(typeof node.props?.x === 'number' && typeof node.props?.y === 'number'
         ? { position: { x: node.props.x, y: node.props.y } }
@@ -112,6 +123,10 @@ function draw() {
         },
       },
       {
+        selector: 'node[image]',
+        style: { 'background-image': 'data(image)', 'background-fit': 'cover', width: 34, height: 34 },
+      },
+      {
         selector: 'edge',
         style: {
           width: 1,
@@ -126,7 +141,15 @@ function draw() {
           'text-rotation': 'autorotate',
         },
       },
-      { selector: 'node.highlight', style: { width: 34, height: 34, 'border-width': 4, 'border-color': '#facc15' } },
+      {
+        selector: 'node.highlight',
+        style: {
+          width: props.avatars ? 44 : 34,
+          height: props.avatars ? 44 : 34,
+          'border-width': 4,
+          'border-color': '#facc15',
+        },
+      },
       {
         selector: 'edge.highlight',
         style: { width: 4, 'line-color': '#facc15', 'target-arrow-color': '#facc15', opacity: 1 },

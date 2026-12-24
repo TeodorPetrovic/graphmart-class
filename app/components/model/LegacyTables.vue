@@ -7,22 +7,34 @@ const tables = [...schema.matchAll(/CREATE TABLE (\w+) \([\s\S]*?\n\);/g)].map((
   ddl: match[0],
   foreignKeys: match[0].match(/FOREIGN KEY/g)?.length ?? 0,
 }))
+
+const openName = ref('')
+const open = computed(() => tables.find((table) => table.name === openName.value))
+const toggle = (name: string) => (openName.value = openName.value === name ? '' : name)
 </script>
 
 <template>
-  <PageSection :title="`MySQL: ${tables.length} tables`" note="Open a table to read its definition.">
-    <ul class="divide-y divide-default border-y border-default text-sm">
+  <AdminCard :title="`MySQL: ${tables.length} tables`" note="Open a table to read its definition.">
+    <ul class="grid grid-cols-1 gap-2 text-sm min-[30rem]:grid-cols-2 lg:grid-cols-3">
       <li v-for="table in tables" :key="table.name">
-        <details>
-          <summary class="flex cursor-pointer justify-between gap-3 py-1.5">
-            <span class="font-mono">{{ table.name }}</span>
-            <span v-if="table.foreignKeys" class="text-muted">
-              {{ table.foreignKeys }} foreign {{ table.foreignKeys === 1 ? 'key' : 'keys' }}
-            </span>
-          </summary>
-          <CodeBlock class="mb-2" :code="table.ddl" />
-        </details>
+        <button
+          type="button"
+          class="gm-focus flex h-full w-full flex-wrap items-baseline justify-between gap-x-2 rounded-sm border px-3 py-2 text-left"
+          :class="openName === table.name ? 'border-accent bg-accent/10' : 'border-line hover:bg-canvas'"
+          :aria-expanded="openName === table.name"
+          aria-controls="table-definition"
+          @click="toggle(table.name)"
+        >
+          <span class="break-all font-mono">{{ table.name }}</span>
+          <span v-if="table.foreignKeys" class="text-xs text-ink-muted">
+            {{ table.foreignKeys }} foreign {{ table.foreignKeys === 1 ? 'key' : 'keys' }}
+          </span>
+        </button>
       </li>
     </ul>
-  </PageSection>
+    <div v-if="open" id="table-definition" class="space-y-1">
+      <h3 class="font-mono text-sm font-semibold">{{ open.name }}</h3>
+      <CodeBlock :code="open.ddl" />
+    </div>
+  </AdminCard>
 </template>

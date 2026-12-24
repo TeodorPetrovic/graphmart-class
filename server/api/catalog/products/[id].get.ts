@@ -12,8 +12,8 @@ export default defineEventHandler(async (event) => {
   if (!result) throw notFound('Product not found')
 
   const recommendations = await alsoBought(productId, 8, tracer).catch(() => [])
-  if (query.userId) {
-    await recordProductView(query.userId, productId, tracer)
+  if (query.userId && !(await recordProductView(query.userId, productId, tracer))) {
+    throw notFound('User not found')
   }
 
   const product = result.product

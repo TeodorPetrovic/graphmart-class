@@ -1,7 +1,8 @@
 # Class 1 (45 min): a shop that can sell anything, safely
 
 MongoDB stores products with different attributes in one document and supports atomic writes. The
-product page takes about 2 ms in MySQL and 3 ms in MongoDB in this benchmark.
+product page takes 1.97 ms in MySQL and 2.44 ms in MongoDB in the saved benchmark on the medium
+dataset.
 
 ## Before class
 
@@ -13,8 +14,12 @@ bun run build && bun run start     # http://localhost:3000
 ```
 
 To reseed between classes, run `bun run seed --replace`. The default seed command refuses to
-delete existing data. `bun run db:import --replace` loads a smaller committed dataset. The timings
-in these notes were measured with the medium dataset from `bun run seed`.
+delete existing data. `bun run db:import --replace` loads a smaller committed dataset.
+
+The timings in this script come from the saved benchmark in `docs/BENCHMARKS.md`: medium dataset,
+one database at a time, median of 7 runs after one warm-up on one machine, with scaling runs using
+3 runs. Your machine will give different numbers. `bun run bench` writes a new saved run, and each
+comparison page shows the saved run next to a live run on the loaded dataset.
 
 Open Lecture plan (`/present`) for the agenda and timer. Click through the pages once. The
 How this works button shows the approach and queries behind a feature.
@@ -65,10 +70,10 @@ pipeline, press Run.
 
 | | median | work done |
 |---|--:|---|
-| MySQL | about 2 ms | 29 rows read |
-| MongoDB | about 3 ms | 7 documents examined |
+| MySQL | 1.97 ms | 29 rows read |
+| MongoDB | 2.44 ms | 7 documents examined |
 
-The product page timings are close: about 2 ms in MySQL and 3 ms in MongoDB.
+The product page timings are close: about 2 ms in MySQL against 2.4 ms in MongoDB in the saved run.
 
 A true story from this project: the review lookup first examined 1,698 documents to return 5
 reviews, because the index did not cover the tie breaker in the sort. One field added to the index
@@ -78,10 +83,11 @@ Comparisons (`/lab/index-impact`): run with `useIndex` 1, then 0, and press Expl
 
 | | with index | without |
 |---|--:|--:|
-| MySQL | about 1 ms | about 30 ms |
-| MongoDB | about 2 ms | about 65 ms |
+| MySQL | 0.86 ms | 29.08 ms |
+| MongoDB | 1.40 ms | 58.73 ms |
 
-With this index, both databases run the query about 30 times faster.
+With this index, MySQL ran the read about 34 times faster and MongoDB about 42 times faster in the
+saved run.
 
 ## 5. Buy something, live (10 min)
 
@@ -98,12 +104,16 @@ stream delivers the event. With MongoDB running as a single server, there are no
 change streams; the live transaction demo needs a replica set. If Neo4j is down, orders still work
 and events wait.
 
+Data model (`/model`, From a click to a Cypher query) shows the order's request, the Cypher that
+adds `PURCHASED`, `USED_DEVICE`, `PAID_WITH` and `SHIPS_TO`, and where to check each change. The
+How this works button on a page shows the exact queries that screen ran.
+
 Optional: try to order more than is in stock. Nothing is half saved.
 
 ## 6. Sales (4 min)
 
 - Open Sales: revenue, categories, customers.
-- Open Comparisons and run `/lab/monthly-revenue`: MySQL about 90 ms, MongoDB about 260 ms.
+- Open Comparisons and run `/lab/monthly-revenue`: MySQL 89 ms, MongoDB 258 ms in the saved run.
 - "Summing the whole history is where a relational database is very good. We keep one source of
   data. In this benchmark, MySQL is faster for this report."
 

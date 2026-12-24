@@ -1,6 +1,7 @@
 # Database files
 
-2,000 users, 1,000 products, 8,000 orders. The same data is in all three databases.
+2,000 users, 1,000 products, 8,000 orders. The same data is in all three databases. The MongoDB dump
+was made with MongoDB 7.0. Importing replaces data; see [DEPLOY.md](../DEPLOY.md).
 
 | Database | Files                                                      |
 | -------- | ---------------------------------------------------------- |
@@ -18,7 +19,7 @@ Studio 3T runs `mongorestore` for this. If it asks for it, install
 [MongoDB Database Tools](https://www.mongodb.com/try/download/database-tools) and set the path to
 `mongorestore.exe` in **Preferences**, **External tools**, **MongoDB tools**.
 
-The same file from a terminal: `mongorestore --gzip --archive=graphmart.agz`
+The same file from a terminal: `mongorestore --drop --gzip --archive=graphmart.agz`
 
 ## Neo4j (Neo4j Desktop)
 
@@ -38,9 +39,12 @@ Choose **Server**, **Data Import**, **Import from Self-Contained File**, pick
 To let the app connect with the user in `.env.example`, also run `mysql/create-database.sql` as
 root.
 
+The `restore-*.sh` scripts are for the Docker route only.
+
 ## All three at once
 
-With the databases set in `.env`, `bun run db:import` loads these files for you.
+With the databases set in `.env`, `bun run db:import` loads the MySQL and Neo4j files and generates
+the MongoDB data again instead of reading the dump.
 
 To write the files again from your databases: `bun run seed --scale small --replace`, then
 `bun run db:export` (needs `mongodump` from the same tools).

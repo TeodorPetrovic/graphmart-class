@@ -82,8 +82,17 @@ export async function productDetail(id: number, tracer: Tracer) {
   return { product, reviews, ancestors }
 }
 
-export async function recordProductView(userId: number, productId: number, tracer: Tracer): Promise<void> {
+/** Returns false when the user is unknown, so the API can answer 404 instead of storing a view Neo4j cannot link. */
+export async function recordProductView(userId: number, productId: number, tracer: Tracer): Promise<boolean> {
   const db = collections()
+  const userFilter = { _id: userId }
+  const user = await tracer.run(
+    'mongo',
+    'Check view user',
+    shell('users', 'findOne', userFilter, { projection: { _id: 1 } }),
+    () => db.users.findOne(userFilter, { projection: { _id: 1 } }),
+  )
+  if (!user) return false
   const viewedAt = new Date()
   const view = { meta: { userId, productId }, ts: viewedAt }
   await tracer.run('mongo', 'Record product view', shell('product_views', 'insertOne', view), () =>
@@ -103,6 +112,7 @@ export async function recordProductView(userId: number, productId: number, trace
   await tracer.run('mongo', 'Write view outbox event', shell('outbox', 'insertOne', outboxEvent), () =>
     db.outbox.insertOne(outboxEvent),
   )
+  return true
 }
 
 function productSort(input: ProductSearchInput): Record<string, 1 | -1 | { $meta: 'textScore' }> {
@@ -120,9 +130,23 @@ function productSort(input: ProductSearchInput): Record<string, 1 | -1 | { $meta
   }
 }
 
+/**
+ * Seeded names spell these "Lense" and "Mice", and no name says just "phone", so the text index
+ * misses the word a shopper types. $text matches any listed term.
+ */
+const ALSO_SEARCH: Record<string, string> = { lens: 'lense', mouse: 'mice', phone: 'smartphone' }
+
+export function searchTerms(q: string): string {
+  const extra = q
+    .toLowerCase()
+    .split(/\s+/)
+    .flatMap((word) => ALSO_SEARCH[word] ?? [])
+  return [q, ...extra].join(' ')
+}
+
 function productMatch(input: ProductSearchInput): Document {
   const match: Document = {}
-  if (input.q) match.$text = { $search: input.q }
+  if (input.q) match.$text = { $search: searchTerms(input.q) }
   if (input.categoryId !== undefined) match.categoryPath = input.categoryId
   if (input.brand) match.brand = input.brand
   const price: Document = {}

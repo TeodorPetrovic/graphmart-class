@@ -1,12 +1,104 @@
 @import 'tailwindcss';
 @import '@nuxt/ui';
 
-/* Black and white, with colour only where it carries meaning (errors, warnings, graph node kinds). */
+@theme inline {
+  --color-canvas: var(--gm-canvas);
+  --color-surface: var(--gm-surface);
+  --color-ink: var(--gm-ink);
+  --color-ink-muted: var(--gm-ink-muted);
+  --color-line: var(--gm-line);
+  --color-accent: var(--gm-accent);
+  --color-accent-ink: var(--gm-accent-ink);
+  --color-danger: var(--gm-danger);
+  --color-warning: var(--gm-warning);
+  --color-success: var(--gm-success);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* Keep Nuxt UI's own tokens intact for the lab, model and instructor pages. */
 :root {
   --ui-primary: var(--ui-color-neutral-900);
   --ui-radius: 0.25rem;
+
+  --gm-canvas: #ffffff;
+  --gm-surface: #fafafa;
+  --gm-ink: #18181b;
+  --gm-ink-muted: #52525b;
+  --gm-line: #e4e4e7;
+  --gm-accent: #18181b;
+  --gm-accent-ink: #ffffff;
+  --gm-danger: #b91c1c;
+  --gm-warning: #92400e;
+  --gm-success: #166534;
 }
 
 .dark {
   --ui-primary: var(--ui-color-neutral-100);
+
+  --gm-canvas: #09090b;
+  --gm-surface: #18181b;
+  --gm-ink: #f4f4f5;
+  --gm-ink-muted: #a1a1aa;
+  --gm-line: #27272a;
+  --gm-accent: #f4f4f5;
+  --gm-accent-ink: #18181b;
+  --gm-danger: #f87171;
+  --gm-warning: #fbbf24;
+  --gm-success: #4ade80;
+}
+
+/* The storefront and the admin panel share a soft canvas and one muted blue accent. The admin
+   layout puts its class on <body>, so select lists and side panels inherit the colours too. */
+.gm-storefront,
+.gm-admin {
+  --gm-canvas: #f5f7fa;
+  --gm-surface: #ffffff;
+  --gm-ink: #202a35;
+  --gm-ink-muted: #586575;
+  --gm-line: #dce3eb;
+  --gm-accent: #496b9e;
+  --gm-accent-ink: #ffffff;
+}
+
+.gm-admin {
+  --ui-primary: var(--gm-accent);
+  --ui-text-muted: var(--gm-ink-muted);
+  --ui-border: var(--gm-line);
+  --ui-border-muted: var(--gm-line);
+}
+
+.dark .gm-storefront,
+.dark .gm-admin {
+  --gm-canvas: #151b22;
+  --gm-surface: #1e2731;
+  --gm-ink: #edf2f7;
+  --gm-ink-muted: #aab5c1;
+  --gm-line: #343f4b;
+  --gm-accent: #88a9d4;
+  --gm-accent-ink: #17212c;
+}
+
+body {
+  background-color: var(--gm-canvas);
+  color: var(--gm-ink);
+}
+
+/* Restrained focus ring shared by hand-built and shadcn-vue controls. */
+.gm-focus {
+  outline: none;
+}
+.gm-focus:focus-visible {
+  outline: 2px solid var(--gm-ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

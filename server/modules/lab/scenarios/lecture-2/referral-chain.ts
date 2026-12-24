@@ -81,8 +81,9 @@ export const referralChain: Scenario = {
   question: 'At each minimum referral level, how many users are there and how many units did they buy?',
   relationalPain: 'The recursive CTE needs an explicit visited path to survive the planted referral cycle.',
   nosqlWin:
-    'MongoDB graphLookup and Neo4j relationship traversal follow referrals from one root while tracking discovered users.',
+    'MongoDB graphLookup and Neo4j relationship traversal follow referrals up to eight levels from one root while tracking discovered users.',
   talkingPoints: [
+    'The People page follows referrals up to five levels; this comparison allows eight.',
     'The root is excluded even though the demo referral graph contains a cycle.',
     'PURCHASED relationships store purchased quantities and omit cancelled orders.',
   ],

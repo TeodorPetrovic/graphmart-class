@@ -3,9 +3,13 @@
 Today covers queries about connections. MySQL is fast for one or two steps in this dataset. Neo4j
 is faster for some longer paths.
 
-Before class, reseed with `bun run seed --replace` because class 1 added an order. The timings below
-use the medium dataset from `bun run seed`; `bun run db:import --replace` loads a smaller dataset.
-Then run `bun run bench` and `bun run start`.
+Before class, reseed with `bun run seed --replace` because class 1 added an order. `bun run db:import
+--replace` loads a smaller dataset. Then run `bun run bench` and `bun run start`.
+
+The timings in this script are from the saved medium-dataset benchmark in `docs/BENCHMARKS.md`:
+one database at a time, median of 7 runs after one warm-up on one machine. Scaling runs (depth and
+depth-limit tables below) use 3 runs. Your machine will give different numbers; each comparison
+page shows the saved run next to a live run on the loaded dataset.
 
 | # | Min | Show |
 |--:|--:|---|
@@ -32,7 +36,8 @@ Run comparisons before the fraud demo, which adds an order.
 - Open product 1 and review People you know who bought this: names and the person connecting
   you to each buyer.
 - The Often bought together section shows a product, its buyers, and their other products. A popular product has many
-  buyers, so this is the heaviest question on the page (about 100 ms in the graph, 360 ms in MySQL).
+  buyers, so this is the heaviest question on the page (97.72 ms in the graph, 370.97 ms in MySQL
+  in the saved run).
 
 ## 3. People and connections (10 min)
 
@@ -45,7 +50,9 @@ Open the People page:
 4. Referrals: who you brought in, level by level.
 
 A follow is saved in the graph. Set the Shopping as control to user 7 before pressing Follow, so the
-comparisons for user 1 still match MySQL.
+comparisons for user 1 still match MySQL. Follow runs a single `MERGE` on a `FOLLOWS` relationship
+in Neo4j; Data model (`/model`, From a click to a Cypher query) shows the request, the Cypher and
+the relationship it creates.
 
 ## 4. Why this was impractical before (9 min)
 
@@ -56,28 +63,29 @@ Data model, "The inner queries the graph replaces": show the three-level nested 
 
 | Steps | MySQL | Neo4j |
 |--:|--:|--:|
-| 1 | 1 ms | 3 ms |
-| 2 | 2 ms | 3 ms |
-| 3 | 18 ms | 8 ms |
-| 4 | 118 ms | 25 ms |
-| 5 | 331 ms | 65 ms |
+| 1 | 1.00 ms | 2.34 ms |
+| 2 | 2.35 ms | 3.44 ms |
+| 3 | 16.34 ms | 6.18 ms |
+| 4 | 127.54 ms | 32.59 ms |
+| 5 | 338.53 ms | 68.71 ms |
 
-MySQL is faster at one step in this run. Neo4j becomes faster between two and three steps.
+MySQL is faster at one and two steps in this run. Neo4j becomes faster at three steps and the gap
+grows with each extra step.
 
 `/lab/shortest-path`, maximum depth 3 to 6:
 
 | Limit | MySQL | Neo4j |
 |--:|--:|--:|
-| 3 | 9 ms | 2 ms |
-| 4 | 65 ms | 2 ms |
-| 5 | 260 ms | 2 ms |
-| 6 | 480 ms | 2 ms |
+| 3 | 8.52 ms | 1.94 ms |
+| 4 | 65.36 ms | 1.48 ms |
+| 5 | 259.46 ms | 2.07 ms |
+| 6 | 472.50 ms | 2.10 ms |
 
 MySQL builds every level up to the limit. Neo4j stops after it finds the path.
-At limit 5 MySQL read about 299,000 rows; Neo4j did 138 database hits.
+At limit 5 MySQL read 298,714 rows; Neo4j did 138 database hits.
 
-`/lab/people-you-may-know`: MySQL about 1 ms, Neo4j about 6 ms. This two-step query is faster in
-MySQL. The first graph query used 335,000 database hits; the revised query uses 18,000.
+`/lab/people-you-may-know`: MySQL 1.14 ms, Neo4j 5.50 ms in the saved run. This two-step query is
+faster in MySQL; the graph plan did 18,314 database hits.
 
 ## 5. Catch a fraud ring, live (9 min)
 
@@ -97,7 +105,8 @@ review, but it does not prove fraud.
 
 - Delivery: pick a product and destination. The shop picks a warehouse that has it.
 - Compare fastest, shortest and fewest stops from warehouse Belgrade to Amsterdam.
-- With 12 warehouses, MySQL is faster (2 ms compared with 5 ms). The graph query is easier to read.
+- With 12 warehouses, MySQL is faster (2.30 ms compared with 5.47 ms in the saved run). The graph
+  query is easier to read.
 
 ## 7. Choosing databases by query (3 min)
 
@@ -111,6 +120,9 @@ Sync, press Compare counts to check whether both databases agree.
 
 Two databases cost more to run, and Neo4j can be behind MongoDB briefly. Neo4j supports queries that
 take more work to express or run in relational SQL.
+
+In the saved benchmark, MongoDB was not the fastest engine for any of the measured reads. Its gains
+are the flexible product documents, one document per order, transactions and change streams.
 
 ---
 

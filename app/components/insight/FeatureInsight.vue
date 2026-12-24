@@ -21,7 +21,7 @@ const time = computed(() => {
         <div class="space-y-6 text-sm">
           <PageSection title="With MySQL tables" :note="insight.before" />
           <PageSection :title="`With ${engineName}`" :note="insight.now" />
-          <UButton v-if="insight.scenarioId" :to="`/lab/${insight.scenarioId}`" color="neutral" variant="outline">
+          <UButton v-if="insight.scenarioId" :to="`/admin/lab/${insight.scenarioId}`" color="neutral" variant="outline">
             Compare the two
           </UButton>
           <QueryTracePanel :trace="trace" />

@@ -1,0 +1,1184 @@
+{
+  "generatedAt": "2026-11-26T20:45:37.720Z",
+  "scale": "medium",
+  "machine": "Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz, 64 GB RAM, Windows_NT",
+  "iterations": 7,
+  "results": [
+    {
+      "scenarioId": "product-page",
+      "params": {
+        "productId": 1
+      },
+      "results": [
+        {
+          "engine": "mysql",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 1.77,
+          "medianMs": 1.97,
+          "p95Ms": 2.32,
+          "rowCount": 1,
+          "rows": []
+        },
+        {
+          "engine": "mongo",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 2.05,
+          "medianMs": 2.44,
+          "p95Ms": 3.11,
+          "rowCount": 1,
+          "rows": []
+        }
+      ],
+      "resultsMatch": true
+    },
+    {
+      "scenarioId": "attribute-filter",
+      "params": {
+        "ramGb": 16,
+        "color": "black"
+      },
+      "results": [
+        {
+          "engine": "mysql",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 3.57,
+          "medianMs": 4.13,
+          "p95Ms": 5.16,
+          "rowCount": 108,
+          "rows": []
+        },
+        {
+          "engine": "mongo",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 5.19,
+          "medianMs": 5.61,
+          "p95Ms": 13.58,
+          "rowCount": 108,
+          "rows": []
+        }
+      ],
+      "resultsMatch": true
+    },
+    {
+      "scenarioId": "order-history",
+      "params": {
+        "userId": 1
+      },
+      "results": [
+        {
+          "engine": "mysql",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 0.89,
+          "medianMs": 0.98,
+          "p95Ms": 1.5,
+          "rowCount": 53,
+          "rows": []
+        },
+        {
+          "engine": "mongo",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 2.55,
+          "medianMs": 3.26,
+          "p95Ms": 3.6,
+          "rowCount": 53,
+          "rows": []
+        }
+      ],
+      "resultsMatch": true
+    },
+    {
+      "scenarioId": "faceted-search",
+      "params": {
+        "categoryId": 1
+      },
+      "results": [
+        {
+          "engine": "mysql",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 18.49,
+          "medianMs": 20.28,
+          "p95Ms": 26.63,
+          "rowCount": 18,
+          "rows": []
+        },
+        {
+          "engine": "mongo",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 25.07,
+          "medianMs": 26.84,
+          "p95Ms": 29.58,
+          "rowCount": 18,
+          "rows": []
+        }
+      ],
+      "resultsMatch": true
+    },
+    {
+      "scenarioId": "monthly-revenue",
+      "params": {},
+      "results": [
+        {
+          "engine": "mysql",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 87.69,
+          "medianMs": 89.25,
+          "p95Ms": 92.88,
+          "rowCount": 60,
+          "rows": []
+        },
+        {
+          "engine": "mongo",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 253.36,
+          "medianMs": 257.63,
+          "p95Ms": 270.61,
+          "rowCount": 60,
+          "rows": []
+        }
+      ],
+      "resultsMatch": true
+    },
+    {
+      "scenarioId": "top-spenders",
+      "params": {
+        "categoryId": 1
+      },
+      "results": [
+        {
+          "engine": "mysql",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 563.4,
+          "medianMs": 572.59,
+          "p95Ms": 586.52,
+          "rowCount": 20,
+          "rows": []
+        },
+        {
+          "engine": "mongo",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 1159.85,
+          "medianMs": 1190.52,
+          "p95Ms": 1431.85,
+          "rowCount": 20,
+          "rows": []
+        }
+      ],
+      "resultsMatch": true
+    },
+    {
+      "scenarioId": "index-impact",
+      "params": {
+        "useIndex": 1,
+        "userId": 1
+      },
+      "results": [
+        {
+          "engine": "mysql",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 0.49,
+          "medianMs": 0.62,
+          "p95Ms": 0.74,
+          "rowCount": 11,
+          "rows": []
+        },
+        {
+          "engine": "mongo",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 1.19,
+          "medianMs": 1.47,
+          "p95Ms": 2,
+          "rowCount": 11,
+          "rows": []
+        }
+      ],
+      "resultsMatch": true
+    },
+    {
+      "scenarioId": "category-tree",
+      "params": {
+        "categoryId": 1
+      },
+      "results": [
+        {
+          "engine": "mysql",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 4.25,
+          "medianMs": 4.45,
+          "p95Ms": 5.84,
+          "rowCount": 35,
+          "rows": []
+        },
+        {
+          "engine": "mongo",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 16.21,
+          "medianMs": 16.78,
+          "p95Ms": 17.01,
+          "rowCount": 35,
+          "rows": []
+        },
+        {
+          "engine": "neo4j",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 6.23,
+          "medianMs": 6.93,
+          "p95Ms": 8.07,
+          "rowCount": 35,
+          "rows": []
+        }
+      ],
+      "resultsMatch": true
+    },
+    {
+      "scenarioId": "friends-network",
+      "params": {
+        "userId": 1,
+        "depth": 3
+      },
+      "results": [
+        {
+          "engine": "mysql",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 15.91,
+          "medianMs": 16.26,
+          "p95Ms": 17.18,
+          "rowCount": 3,
+          "rows": []
+        },
+        {
+          "engine": "neo4j",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 5.56,
+          "medianMs": 6.36,
+          "p95Ms": 7.43,
+          "rowCount": 3,
+          "rows": []
+        }
+      ],
+      "resultsMatch": true
+    },
+    {
+      "scenarioId": "people-you-may-know",
+      "params": {
+        "userId": 1
+      },
+      "results": [
+        {
+          "engine": "mysql",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 1.1,
+          "medianMs": 1.14,
+          "p95Ms": 1.38,
+          "rowCount": 7,
+          "rows": []
+        },
+        {
+          "engine": "neo4j",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 5.32,
+          "medianMs": 5.5,
+          "p95Ms": 5.59,
+          "rowCount": 7,
+          "rows": []
+        }
+      ],
+      "resultsMatch": true
+    },
+    {
+      "scenarioId": "also-bought",
+      "params": {
+        "productId": 1
+      },
+      "results": [
+        {
+          "engine": "mysql",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 355.52,
+          "medianMs": 370.97,
+          "p95Ms": 392.25,
+          "rowCount": 20,
+          "rows": []
+        },
+        {
+          "engine": "neo4j",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 94.17,
+          "medianMs": 97.72,
+          "p95Ms": 104.37,
+          "rowCount": 20,
+          "rows": []
+        }
+      ],
+      "resultsMatch": true
+    },
+    {
+      "scenarioId": "social-recommendations",
+      "params": {
+        "userId": 1,
+        "depth": 2
+      },
+      "results": [
+        {
+          "engine": "mysql",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 30.78,
+          "medianMs": 31.61,
+          "p95Ms": 32.27,
+          "rowCount": 20,
+          "rows": []
+        },
+        {
+          "engine": "neo4j",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 20.31,
+          "medianMs": 21.13,
+          "p95Ms": 23.15,
+          "rowCount": 20,
+          "rows": []
+        }
+      ],
+      "resultsMatch": true
+    },
+    {
+      "scenarioId": "shortest-path",
+      "params": {
+        "fromId": 1,
+        "toId": 50,
+        "maxDepth": 5
+      },
+      "results": [
+        {
+          "engine": "mysql",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 248.72,
+          "medianMs": 257.59,
+          "p95Ms": 276.96,
+          "rowCount": 1,
+          "rows": []
+        },
+        {
+          "engine": "neo4j",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 1.84,
+          "medianMs": 1.91,
+          "p95Ms": 2.1,
+          "rowCount": 1,
+          "rows": []
+        }
+      ],
+      "resultsMatch": true
+    },
+    {
+      "scenarioId": "referral-chain",
+      "params": {
+        "userId": 111
+      },
+      "results": [
+        {
+          "engine": "mysql",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 4.93,
+          "medianMs": 5.18,
+          "p95Ms": 5.35,
+          "rowCount": 8,
+          "rows": []
+        },
+        {
+          "engine": "mongo",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 32.9,
+          "medianMs": 35.31,
+          "p95Ms": 40.95,
+          "rowCount": 8,
+          "rows": []
+        },
+        {
+          "engine": "neo4j",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 3.18,
+          "medianMs": 3.43,
+          "p95Ms": 3.71,
+          "rowCount": 8,
+          "rows": []
+        }
+      ],
+      "resultsMatch": true
+    },
+    {
+      "scenarioId": "fraud-rings",
+      "params": {
+        "userId": 101,
+        "hops": 2
+      },
+      "results": [
+        {
+          "engine": "mysql",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 2.87,
+          "medianMs": 3.11,
+          "p95Ms": 3.31,
+          "rowCount": 5,
+          "rows": []
+        },
+        {
+          "engine": "neo4j",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 1.83,
+          "medianMs": 2.06,
+          "p95Ms": 2.19,
+          "rowCount": 5,
+          "rows": []
+        }
+      ],
+      "resultsMatch": true
+    },
+    {
+      "scenarioId": "delivery-route",
+      "params": {
+        "fromId": 1,
+        "toId": 12,
+        "maxHops": 8
+      },
+      "results": [
+        {
+          "engine": "mysql",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 2.16,
+          "medianMs": 2.3,
+          "p95Ms": 2.41,
+          "rowCount": 1,
+          "rows": []
+        },
+        {
+          "engine": "neo4j",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 5.16,
+          "medianMs": 5.47,
+          "p95Ms": 5.83,
+          "rowCount": 1,
+          "rows": []
+        }
+      ],
+      "resultsMatch": true
+    },
+    {
+      "scenarioId": "polyglot-recommendation",
+      "params": {
+        "userId": 1
+      },
+      "results": [
+        {
+          "engine": "mysql",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 5.31,
+          "medianMs": 5.57,
+          "p95Ms": 5.89,
+          "rowCount": 20,
+          "rows": []
+        },
+        {
+          "engine": "neo4j",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 7,
+          "minMs": 10.07,
+          "medianMs": 10.82,
+          "p95Ms": 14.91,
+          "rowCount": 20,
+          "rows": []
+        }
+      ],
+      "resultsMatch": true
+    }
+  ],
+  "scaling": [
+    {
+      "scenarioId": "index-impact",
+      "params": {
+        "useIndex": 0,
+        "userId": 1
+      },
+      "results": [
+        {
+          "engine": "mysql",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 3,
+          "minMs": 28.78,
+          "medianMs": 29.08,
+          "p95Ms": 30.37,
+          "rowCount": 11,
+          "rows": []
+        },
+        {
+          "engine": "mongo",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 3,
+          "minMs": 58.24,
+          "medianMs": 58.73,
+          "p95Ms": 59.78,
+          "rowCount": 11,
+          "rows": []
+        }
+      ],
+      "resultsMatch": true
+    },
+    {
+      "scenarioId": "index-impact",
+      "params": {
+        "useIndex": 1,
+        "userId": 1
+      },
+      "results": [
+        {
+          "engine": "mysql",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 3,
+          "minMs": 0.78,
+          "medianMs": 0.86,
+          "p95Ms": 1,
+          "rowCount": 11,
+          "rows": []
+        },
+        {
+          "engine": "mongo",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 3,
+          "minMs": 1.31,
+          "medianMs": 1.4,
+          "p95Ms": 1.45,
+          "rowCount": 11,
+          "rows": []
+        }
+      ],
+      "resultsMatch": true
+    },
+    {
+      "scenarioId": "friends-network",
+      "params": {
+        "userId": 1,
+        "depth": 1
+      },
+      "results": [
+        {
+          "engine": "mysql",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 3,
+          "minMs": 0.97,
+          "medianMs": 1,
+          "p95Ms": 1.02,
+          "rowCount": 1,
+          "rows": []
+        },
+        {
+          "engine": "neo4j",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 3,
+          "minMs": 2.33,
+          "medianMs": 2.34,
+          "p95Ms": 2.39,
+          "rowCount": 1,
+          "rows": []
+        }
+      ],
+      "resultsMatch": true
+    },
+    {
+      "scenarioId": "friends-network",
+      "params": {
+        "userId": 1,
+        "depth": 2
+      },
+      "results": [
+        {
+          "engine": "mysql",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 3,
+          "minMs": 2.34,
+          "medianMs": 2.35,
+          "p95Ms": 2.65,
+          "rowCount": 2,
+          "rows": []
+        },
+        {
+          "engine": "neo4j",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 3,
+          "minMs": 2.48,
+          "medianMs": 3.44,
+          "p95Ms": 11.77,
+          "rowCount": 2,
+          "rows": []
+        }
+      ],
+      "resultsMatch": true
+    },
+    {
+      "scenarioId": "friends-network",
+      "params": {
+        "userId": 1,
+        "depth": 3
+      },
+      "results": [
+        {
+          "engine": "mysql",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 3,
+          "minMs": 16.13,
+          "medianMs": 16.34,
+          "p95Ms": 16.7,
+          "rowCount": 3,
+          "rows": []
+        },
+        {
+          "engine": "neo4j",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 3,
+          "minMs": 6.08,
+          "medianMs": 6.18,
+          "p95Ms": 6.67,
+          "rowCount": 3,
+          "rows": []
+        }
+      ],
+      "resultsMatch": true
+    },
+    {
+      "scenarioId": "friends-network",
+      "params": {
+        "userId": 1,
+        "depth": 4
+      },
+      "results": [
+        {
+          "engine": "mysql",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 3,
+          "minMs": 111.75,
+          "medianMs": 127.54,
+          "p95Ms": 134.2,
+          "rowCount": 4,
+          "rows": []
+        },
+        {
+          "engine": "neo4j",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 3,
+          "minMs": 28.32,
+          "medianMs": 32.59,
+          "p95Ms": 46.41,
+          "rowCount": 4,
+          "rows": []
+        }
+      ],
+      "resultsMatch": true
+    },
+    {
+      "scenarioId": "friends-network",
+      "params": {
+        "userId": 1,
+        "depth": 5
+      },
+      "results": [
+        {
+          "engine": "mysql",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 3,
+          "minMs": 321.18,
+          "medianMs": 338.53,
+          "p95Ms": 392.38,
+          "rowCount": 5,
+          "rows": []
+        },
+        {
+          "engine": "neo4j",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 3,
+          "minMs": 60.99,
+          "medianMs": 68.71,
+          "p95Ms": 76.77,
+          "rowCount": 5,
+          "rows": []
+        }
+      ],
+      "resultsMatch": true
+    },
+    {
+      "scenarioId": "social-recommendations",
+      "params": {
+        "userId": 1,
+        "depth": 1
+      },
+      "results": [
+        {
+          "engine": "mysql",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 3,
+          "minMs": 3.97,
+          "medianMs": 4.58,
+          "p95Ms": 6.68,
+          "rowCount": 20,
+          "rows": []
+        },
+        {
+          "engine": "neo4j",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 3,
+          "minMs": 4.71,
+          "medianMs": 4.71,
+          "p95Ms": 9.88,
+          "rowCount": 20,
+          "rows": []
+        }
+      ],
+      "resultsMatch": true
+    },
+    {
+      "scenarioId": "social-recommendations",
+      "params": {
+        "userId": 1,
+        "depth": 2
+      },
+      "results": [
+        {
+          "engine": "mysql",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 3,
+          "minMs": 31.21,
+          "medianMs": 31.54,
+          "p95Ms": 32.37,
+          "rowCount": 20,
+          "rows": []
+        },
+        {
+          "engine": "neo4j",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 3,
+          "minMs": 20.38,
+          "medianMs": 20.66,
+          "p95Ms": 21.29,
+          "rowCount": 20,
+          "rows": []
+        }
+      ],
+      "resultsMatch": true
+    },
+    {
+      "scenarioId": "social-recommendations",
+      "params": {
+        "userId": 1,
+        "depth": 3
+      },
+      "results": [
+        {
+          "engine": "mysql",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 3,
+          "minMs": 299.28,
+          "medianMs": 308.14,
+          "p95Ms": 308.4,
+          "rowCount": 20,
+          "rows": []
+        },
+        {
+          "engine": "neo4j",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 3,
+          "minMs": 195.14,
+          "medianMs": 208.72,
+          "p95Ms": 224.5,
+          "rowCount": 20,
+          "rows": []
+        }
+      ],
+      "resultsMatch": true
+    },
+    {
+      "scenarioId": "shortest-path",
+      "params": {
+        "fromId": 1,
+        "toId": 50,
+        "maxDepth": 3
+      },
+      "results": [
+        {
+          "engine": "mysql",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 3,
+          "minMs": 8.06,
+          "medianMs": 8.52,
+          "p95Ms": 9.04,
+          "rowCount": 1,
+          "rows": []
+        },
+        {
+          "engine": "neo4j",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 3,
+          "minMs": 1.53,
+          "medianMs": 1.94,
+          "p95Ms": 6.26,
+          "rowCount": 1,
+          "rows": []
+        }
+      ],
+      "resultsMatch": true
+    },
+    {
+      "scenarioId": "shortest-path",
+      "params": {
+        "fromId": 1,
+        "toId": 50,
+        "maxDepth": 4
+      },
+      "results": [
+        {
+          "engine": "mysql",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 3,
+          "minMs": 64.78,
+          "medianMs": 65.36,
+          "p95Ms": 68.17,
+          "rowCount": 1,
+          "rows": []
+        },
+        {
+          "engine": "neo4j",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 3,
+          "minMs": 1.45,
+          "medianMs": 1.48,
+          "p95Ms": 1.68,
+          "rowCount": 1,
+          "rows": []
+        }
+      ],
+      "resultsMatch": true
+    },
+    {
+      "scenarioId": "shortest-path",
+      "params": {
+        "fromId": 1,
+        "toId": 50,
+        "maxDepth": 5
+      },
+      "results": [
+        {
+          "engine": "mysql",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 3,
+          "minMs": 251.92,
+          "medianMs": 259.46,
+          "p95Ms": 283.89,
+          "rowCount": 1,
+          "rows": []
+        },
+        {
+          "engine": "neo4j",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 3,
+          "minMs": 1.87,
+          "medianMs": 2.07,
+          "p95Ms": 3.93,
+          "rowCount": 1,
+          "rows": []
+        }
+      ],
+      "resultsMatch": true
+    },
+    {
+      "scenarioId": "shortest-path",
+      "params": {
+        "fromId": 1,
+        "toId": 50,
+        "maxDepth": 6
+      },
+      "results": [
+        {
+          "engine": "mysql",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 3,
+          "minMs": 469.91,
+          "medianMs": 472.5,
+          "p95Ms": 485.35,
+          "rowCount": 1,
+          "rows": []
+        },
+        {
+          "engine": "neo4j",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 3,
+          "minMs": 2,
+          "medianMs": 2.1,
+          "p95Ms": 6.14,
+          "rowCount": 1,
+          "rows": []
+        }
+      ],
+      "resultsMatch": true
+    },
+    {
+      "scenarioId": "fraud-rings",
+      "params": {
+        "userId": 101,
+        "hops": 1
+      },
+      "results": [
+        {
+          "engine": "mysql",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 3,
+          "minMs": 1.02,
+          "medianMs": 1.07,
+          "p95Ms": 1.21,
+          "rowCount": 5,
+          "rows": []
+        },
+        {
+          "engine": "neo4j",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 3,
+          "minMs": 1.61,
+          "medianMs": 1.92,
+          "p95Ms": 2.03,
+          "rowCount": 5,
+          "rows": []
+        }
+      ],
+      "resultsMatch": true
+    },
+    {
+      "scenarioId": "fraud-rings",
+      "params": {
+        "userId": 101,
+        "hops": 2
+      },
+      "results": [
+        {
+          "engine": "mysql",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 3,
+          "minMs": 2.87,
+          "medianMs": 2.94,
+          "p95Ms": 2.98,
+          "rowCount": 5,
+          "rows": []
+        },
+        {
+          "engine": "neo4j",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 3,
+          "minMs": 1.87,
+          "medianMs": 2.06,
+          "p95Ms": 2.19,
+          "rowCount": 5,
+          "rows": []
+        }
+      ],
+      "resultsMatch": true
+    },
+    {
+      "scenarioId": "fraud-rings",
+      "params": {
+        "userId": 101,
+        "hops": 3
+      },
+      "results": [
+        {
+          "engine": "mysql",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 3,
+          "minMs": 4.99,
+          "medianMs": 5.23,
+          "p95Ms": 5.34,
+          "rowCount": 5,
+          "rows": []
+        },
+        {
+          "engine": "neo4j",
+          "ok": true,
+          "error": null,
+          "timedOut": false,
+          "iterations": 3,
+          "minMs": 5.48,
+          "medianMs": 6.43,
+          "p95Ms": 12.49,
+          "rowCount": 5,
+          "rows": []
+        }
+      ],
+      "resultsMatch": true
+    }
+  ]
+}

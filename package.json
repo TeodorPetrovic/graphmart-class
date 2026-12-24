@@ -24,11 +24,16 @@
   "dependencies": {
     "@iconify-json/lucide": "^1.2.160",
     "@nuxt/ui": "4.13.1",
+    "@tanstack/vue-query": "^5.108.9",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
     "cytoscape": "3.35.0",
     "mongodb": "7.9.1",
     "mysql2": "3.24.6",
     "neo4j-driver": "6.3.2",
     "nuxt": "4.7.0",
+    "reka-ui": "^2.12.0",
+    "tailwind-merge": "^3.7.3",
     "tailwindcss": "4.3.5",
     "zod": "4.6.7"
   },
