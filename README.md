@@ -12,8 +12,8 @@ comparison. Built with Nuxt 4, Nuxt UI and Bun.
 installed MongoDB, Neo4j and MySQL, or run all three in Docker. No database plugins are needed.
 
 ```powershell
-git clone https://github.com/TeodorPetrovic/graphmart.git
-cd graphmart
+git clone https://github.com/TeodorPetrovic/graphmart-class.git
+cd graphmart-class
 bun install --frozen-lockfile
 copy .env.example .env      # then set your database addresses and passwords in .env
 # import the three dumps (DEPLOY.md, step 2)

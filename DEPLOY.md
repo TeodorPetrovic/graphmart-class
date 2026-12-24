@@ -21,8 +21,8 @@ All three database servers must be running. The first `bun install` needs intern
 In PowerShell:
 
 ```powershell
-git clone https://github.com/TeodorPetrovic/graphmart.git
-cd graphmart
+git clone https://github.com/TeodorPetrovic/graphmart-class.git
+cd graphmart-class
 bun install --frozen-lockfile
 copy .env.example .env
 notepad .env
@@ -104,8 +104,8 @@ of RAM. The containers use their own ports (27117, 7787, 3317), so installed ser
 touched. In PowerShell, not Git Bash:
 
 ```powershell
-git clone https://github.com/TeodorPetrovic/graphmart.git
-cd graphmart
+git clone https://github.com/TeodorPetrovic/graphmart-class.git
+cd graphmart-class
 copy .env.docker.example .env
 docker compose up -d --wait
 docker compose exec mongo sh /dump/restore-mongo.sh
